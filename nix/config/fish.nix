@@ -76,5 +76,7 @@
 
     ytaud = "yt-dlp --extract-audio --audio-format m4a --audio-quality best --embed-metadata";
     ytdl = "yt-dlp -f 'bestvideo[height>=720]+bestaudio/best[height>=720]' -S '+size,+br,vcodec:av1:vp9:h265:h264'";
+
+    stencil = "npx -y -p @bigcommerce/stencil-cli@10 stencil";
   };
 }
