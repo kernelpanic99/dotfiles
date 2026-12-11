@@ -35,9 +35,18 @@
     timewarrior = ".local/share/timewarrior";
 
     # Claude Code sessions are keyed by absolute cwd, which matches across
-    # machines since home and project paths are identical.
-    claude-projects = ".claude/projects";
-    claude-file-history = ".claude/file-history";
+    # machines since home and project paths are identical. The folder root is
+    # .claude itself because Claude Code's session cleanup deletes old entries
+    # inside its subdirectories, which would include the .stfolder marker.
+    claude = ".claude";
+  };
+
+  folderIgnorePatterns = {
+    claude = [
+      "!/projects"
+      "!/file-history"
+      "*"
+    ];
   };
 
   # Syncthing applies the first matching pattern. (?d) lets it delete ignored
@@ -111,21 +120,31 @@
 
       while [ "$stable" -lt 3 ]; do
         synced=true
+        pending=()
 
         for folder in ${lib.escapeShellArgs (lib.attrNames folders)}; do
-          if ! api "db/status?folder=$folder" | jq -e '.state == "idle" and .needTotalItems == 0' >/dev/null; then
+          status=$(api "db/status?folder=$folder")
+
+          if jq -e '.state == "error"' <<<"$status" >/dev/null; then
+            printf '\n%s: %s\n' "$folder" "$(jq -r '.error' <<<"$status")"
+            exit 1
+          fi
+
+          if ! jq -e '.state == "idle" and .needTotalItems == 0' <<<"$status" >/dev/null; then
             synced=false
+            pending+=("$folder")
           fi
         done
 
         for peer in "''${peers[@]}"; do
           completion=$(api "db/completion?device=$peer" | jq '.completion | floor')
-          printf '\r%s: %s%%   ' "$peer" "$completion"
 
           if [ "$completion" -lt 100 ]; then
             synced=false
           fi
         done
+
+        printf '\r\033[K%s%%, pending: %s' "$completion" "''${pending[*]:-none}"
 
         if $synced; then
           stable=$((stable + 1))
@@ -159,10 +178,10 @@ in {
         devices = lib.mapAttrs (_: id: {inherit id;}) peers;
 
         folders =
-          lib.mapAttrs (_: path: {
+          lib.mapAttrs (id: path: {
             path = "${home}/${path}";
             devices = lib.attrNames peers;
-            inherit ignorePatterns;
+            ignorePatterns = (folderIgnorePatterns.${id} or []) ++ ignorePatterns;
 
             versioning = {
               type = "trashcan";
