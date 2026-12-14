@@ -15,13 +15,32 @@
       hash = "sha256-p1Nbhh56/U/49LV6//gUjRBuB8LSCYv6TPuKE7AQAzU=";
     };
   };
+
+  marimo-nvim = pkgs.vimUtils.buildVimPlugin {
+    pname = "marimo.nvim";
+    version = "0-unstable-2026-12-08";
+    src = pkgs.fetchFromGitHub {
+      owner = "manzt";
+      repo = "marimo.nvim";
+      rev = "a26f0d16e27e35fc171a9a9e5f9b4d9d4372d9bc";
+      hash = "sha256-dSfB2SUoq6fjr0yvQPP/EClUpcv4lT4cpTX8E4Zw43k=";
+    };
+
+    postPatch = ''
+      substituteInPlace lua/marimo/discovery.lua \
+        --replace-fail '"/bin/ps"' '"${pkgs.procps}/bin/ps"'
+    '';
+
+    # Annotation-only module that errors when required.
+    nvimSkipModules = ["marimo.protocol.types"];
+  };
 in {
   extraPlugins =
     (with pkgs.vimPlugins; [
       nvim-web-devicons
       nvim-config-local
     ])
-    ++ [ballerina-nvim];
+    ++ [ballerina-nvim marimo-nvim];
 
   extraPackages = with pkgs; [
     stylua
@@ -40,6 +59,9 @@ in {
     rustfmt
 
     ballerina
+
+    # marimo.nvim starts notebook hosts with `uvx marimo`.
+    uv
   ];
 
   # Give rust-analyzer a std source for untooled projects, but don't
