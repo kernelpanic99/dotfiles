@@ -153,6 +153,11 @@ in {
       ];
     };
 
+    venv-selector = {
+      enable = true;
+      settings.options.picker = "snacks";
+    };
+
     mini-pairs.enable = true;
     mini-ai.enable = true;
 

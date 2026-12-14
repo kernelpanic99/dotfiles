@@ -210,5 +210,13 @@
       options.desc = "Sidekick detach CLI";
       mode = "n";
     }
+
+    # Python
+    {
+      key = ",v";
+      action = "<cmd>VenvSelect<CR>";
+      options.desc = "Select Python venv";
+      mode = "n";
+    }
   ];
 }
