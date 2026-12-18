@@ -1,8 +1,13 @@
 {pkgs, ...}: {
   # Local LLM runtime. Imported only by hosts that should run models locally.
   # Expand this module as the local-LLM setup grows.
-  services.ollama = {
+
+  services.llama-cpp = {
     enable = true;
-    package = pkgs.ollama-rocm;
+    package = pkgs.llama-cpp-vulkan;
   };
+
+  environment.systemPackages = with pkgs; [
+    lmstudio
+  ];
 }
