@@ -12,12 +12,13 @@
     }
   ];
 
-  # Opens the editor in a pane started by `t` once the project environment is
-  # loaded. A devenv hook spawns its own shell here, which inherits _T_EDITOR
-  # and opens the editor; the parent shell drops the marker once that returns.
+  # Runs the command named by _T_RUN in a pane started by `t` once the project
+  # environment is loaded. A devenv hook spawns its own shell here, which
+  # inherits _T_RUN and runs the command; the parent shell drops the marker once
+  # that returns.
   interactiveShellInit = ''
-    function _t_editor --on-event fish_prompt
-        if not set -q _T_EDITOR
+    function _t_run --on-event fish_prompt
+        if not set -q _T_RUN
             return
         end
 
@@ -27,14 +28,15 @@
 
         if test -z "$DEVENV_ROOT"; and test -n "$(devenv hook-should-activate 2>/dev/null)"
             if test "$_DEVENV_HOOK_ACTIVATED" = "$PWD"
-                set -e _T_EDITOR
+                set -e _T_RUN
             end
 
             return
         end
 
-        set -e _T_EDITOR
-        nvim
+        set -l cmd $_T_RUN
+        set -e _T_RUN
+        eval $cmd
     end
   '';
 
@@ -48,10 +50,11 @@
       set session (string replace -ra '[^a-zA-Z0-9_-]' '_' (basename $dir))
 
       if not tmux has-session -t $session 2>/dev/null
-          tmux new-session -d -s $session -c $dir -e _T_EDITOR=1
-          tmux set-environment -t $session -u _T_EDITOR
-          tmux split-window -t "$session:0" -v -c $dir
-          tmux select-pane -t "$session:0.0"
+          tmux new-session -d -s $session -c $dir -e _T_RUN=nvim
+          tmux set-environment -t $session -u _T_RUN
+          tmux split-window -t "$session:0" -v -c $dir -e _T_RUN="claude --resume; or claude"
+          tmux split-window -t "$session:0.1" -h -c $dir
+          tmux select-pane -t "$session:0.1"
       end
 
       if set -q TMUX
