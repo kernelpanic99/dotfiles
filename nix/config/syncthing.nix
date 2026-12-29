@@ -29,6 +29,7 @@
   folders = {
     adev = "adev";
     bdev = "bdev";
+    dotfiles = "dotfiles";
     documents = "Documents";
     ssh = ".ssh";
     aws = ".aws";
@@ -45,6 +46,8 @@
     claude = [
       "!/projects"
       "!/file-history"
+      "!/profiles/*/projects"
+      "!/profiles/*/file-history"
       "*"
     ];
   };
