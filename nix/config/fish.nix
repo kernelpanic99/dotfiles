@@ -52,7 +52,7 @@
       if not tmux has-session -t $session 2>/dev/null
           tmux new-session -d -s $session -c $dir -e _T_RUN=nvim
           tmux set-environment -t $session -u _T_RUN
-          tmux split-window -t "$session:0" -v -c $dir -e _T_RUN="claude --resume; or claude"
+          tmux split-window -t "$session:0" -v -c $dir
           tmux split-window -t "$session:0.1" -h -c $dir
           tmux select-pane -t "$session:0.1"
       end

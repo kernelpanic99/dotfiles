@@ -168,10 +168,6 @@ in {
           "__unkeyed-1" = "<leader>s";
           group = "[S]earch";
         }
-        {
-          "__unkeyed-1" = "<leader>a";
-          group = "[A]I";
-        }
       ];
     };
 
@@ -189,20 +185,6 @@ in {
       enable = true;
       settings = {
         open_cmd = "brave --app=%s --user-data-dir=/tmp/typst-preview --class=typst-preview";
-      };
-    };
-
-    # AI CLI integration. NES (Next Edit Suggestions) is disabled since it
-    # requires the Copilot language server; only the terminal CLI is used.
-    sidekick = {
-      enable = true;
-      settings = {
-        nes.enabled = false;
-        cli = {
-          watch = true;
-          tools.crush = {};
-          tools.claude = {};
-        };
       };
     };
 
