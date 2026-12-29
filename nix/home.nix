@@ -1,5 +1,5 @@
 {pkgs, ...}: rec {
-  imports = [./config/restic.nix];
+  imports = [./config/restic.nix ./config/claude];
   home = {
     username = "kp";
     homeDirectory = "/home/kp";
@@ -180,8 +180,6 @@
       enable = true;
     };
 
-    claude-code = import ./config/claude.nix {inherit pkgs;};
-
     git = {
       enable = true;
       lfs.enable = true;
@@ -279,8 +277,6 @@
     size = 24;
     gtk.enable = true;
   };
-
-  home.file.".claude/keybindings.json".text = builtins.toJSON (import ./config/claude-keybindings.nix);
 
   services = {
     udiskie.enable = true;
