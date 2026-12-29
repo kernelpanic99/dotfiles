@@ -94,7 +94,6 @@
     man-pages-posix
     glib
     lshw
-    crush
     psmisc
     cacert
     openssl

@@ -69,5 +69,4 @@ not a known subcommand passes straight through to `restic`.
 
 The desktop/system layer: niri, noctalia, foot, wayland tooling, flatpak apps,
 brave, keepassxc, steam, ollama, GTK/Qt theming, boot/disko, pipewire,
-bluetooth. Also dropped by choice: delta, direnv, fastfetch, yt-dlp, mpd/rmpc,
-crush, btop (`htop` is installed instead).
+bluetooth. Also dropped by choice: delta, direnv, fastfetch, yt-dlp, mpd/rmpc, btop (`htop` is installed instead).
