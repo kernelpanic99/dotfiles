@@ -1,4 +1,8 @@
-{pkgs, ...}: rec {
+{
+  inputs,
+  pkgs,
+  ...
+}: rec {
   imports = [./config/restic.nix ./config/claude];
   home = {
     username = "kp";
@@ -88,6 +92,7 @@
       # Personal workflow
       timewarrior
       (callPackage ./pkgs/ecoflow {})
+      inputs.tuwiki.packages.${stdenv.hostPlatform.system}.default
 
       # Security
       gnupg

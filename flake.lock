@@ -136,7 +136,8 @@
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
-        "nixvim": "nixvim"
+        "nixvim": "nixvim",
+        "tuwiki": "tuwiki"
       }
     },
     "systems": {
@@ -153,6 +154,26 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tuwiki": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798746556,
+        "narHash": "sha256-Av/0S/iTygK6QmpSbJstgi2TQ+ZuoXADfGrzdzUn8OY=",
+        "owner": "kernelpanic99",
+        "repo": "tuwiki",
+        "rev": "3d6a156fde9978616feb144ed6b6a14485ef6891",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kernelpanic99",
+        "repo": "tuwiki",
         "type": "github"
       }
     }

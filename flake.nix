@@ -13,6 +13,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    tuwiki = {
+      url = "github:kernelpanic99/tuwiki";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -34,6 +39,7 @@
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
+          extraSpecialArgs = {inherit inputs;};
           sharedModules = [
             nix-flatpak.homeManagerModules.nix-flatpak
             inputs.nixvim.homeModules.nixvim
