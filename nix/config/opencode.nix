@@ -1,15 +1,4 @@
-{
-  pkgs,
-  osConfig,
-  ...
-}: let
-  # Same wrapper as config/claude/default.nix builds; both embed the identical
-  # pii-redact.py, which stays the single source of truth for the rules.
-  pii-redact = pkgs.writeScriptBin "pii-redact" ''
-    #!${pkgs.python3}/bin/python3 -I
-    ${builtins.readFile ./claude/pii-redact.py}
-  '';
-in {
+{pkgs, ...}: {
   enable = true;
 
   settings = {
@@ -43,50 +32,18 @@ in {
       };
     };
 
-    # Port of the Claude Code pii-redact hooks. Disable it per project by
-    # adding "-kp.pii-redact" to `plugins` in that project's opencode.json(c).
+    # Secret/PII redaction: gitleaks-derived rules, fail-closed, scanning
+    # prompts, tool results and assembled model requests. Disable it per
+    # project by adding "-gitdamnit.stranger-danger" to `plugins` in that
+    # project's opencode.json(c).
     plugins = [
-      {
-        package = "${./opencode/pii-redact-plugin}";
-        options.redactor = "${pii-redact}/bin/pii-redact";
-      }
+      "@gitdamnit/opencode-stranger-danger@0.2.2"
+
+      # Delegates each task to a fast/medium/heavy tier subagent. Tier models
+      # for the opencode-go preset live in model-router.overrides.jsonc, which
+      # home.nix deploys next to the generated opencode.json.
+      "opencode-model-router@2.18.0"
     ];
-
-    agents = {
-      commit-specialist = {
-        description = "Reviews current git changes and commits atomically";
-        mode = "subagent";
-        model =
-          if osConfig.networking.hostName == "desktop"
-          then "ollama/qwen3.5:latest"
-          else "opencode-go/hy4.1-flash";
-        permissions = [
-          {
-            action = "edit";
-            resource = "*";
-            effect = "deny";
-          }
-        ];
-        system = ''
-          - review the current git tree and gather necessary information to understand the change being made
-          - look at previous commits and understand conventions
-          - if AND ONLY IF the convention is '<JIRA-TICKET>: message', look at the current branch it likely includes the ticket number, otherwise ask
-          - commit the changes, breaking them down in atomic commits. Use best effort heuristics to do so, no need to verify that individual commits are fully functional
-        '';
-      };
-    };
-
-    # /commit invokes the commit-specialist directly. `subagent = true` keeps
-    # it in a background child session; the result returns to the parent.
-    commands.commit = {
-      description = "Review git changes and create atomic commits";
-      agent = "commit-specialist";
-      subagent = true;
-      template = ''
-        Review the current git changes and commit them atomically.
-        $ARGUMENTS
-      '';
-    };
   };
 
   cli = {

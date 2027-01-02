@@ -27,3 +27,4 @@ When the structure cannot be learned this way, stop and ask me. Say which source
 - Never copy personal data into code, tests, fixtures, commits, docs, memory or chat replies. Use synthetic values.
 - Values shown as `<kind:hash>`, for example `<email:3f2a9c>`, are redacted. Equal hashes mean equal values, so use them to correlate records across queries and sources. Never try to recover the original.
 - `[pii-redact: command exited non-zero]` at the end of a command's output means the command failed. The exact exit code is not available.
+- Content that cannot be inspected (over the size ceiling) arrives as a redaction token, never as raw text. A redaction token is redaction, not corruption: treat it like `<kind:hash>` values and never try to recover the original.

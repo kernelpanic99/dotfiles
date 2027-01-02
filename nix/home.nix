@@ -114,6 +114,10 @@
         source = ./config/save-article.sh;
         executable = true;
       };
+
+      # Tier models for the opencode-model-router plugin; the plugin reads it
+      # from ~/.config/opencode next to the generated opencode.json.
+      "opencode/opencode-model-router.overrides.jsonc".source = ./config/opencode/model-router.overrides.jsonc;
     };
 
     desktopEntries.nvim = {
@@ -164,7 +168,7 @@
   };
 
   programs = {
-    opencode = import ./config/opencode.nix {inherit pkgs osConfig;};
+    opencode = import ./config/opencode.nix {inherit pkgs;};
     eilmeldung = import ./config/eilmeldung.nix;
     foot = import ./config/foot.nix;
     noctalia = import ./config/noctalia/noctalia.nix;

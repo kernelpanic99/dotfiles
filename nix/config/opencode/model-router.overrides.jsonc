@@ -1,0 +1,50 @@
+{
+  // Global override for the opencode-model-router plugin, deep-merged over its
+  // bundled tiers.json. Runtime switches (/preset, /budget) persist in
+  // opencode-model-router.state.json and win over this file.
+  "activePreset": "opencode-go",
+  "presets": {
+    "opencode-go": {
+      // costRatio values are token-spend estimates on a flat-rate plan,
+      // mirroring the plugin's bundled GLM (zai) preset.
+      "fast": {
+        "readOnly": true,
+        "model": "opencode-go/hy4-flash",
+        "costRatio": 1,
+        "description": "HY4 Flash for read-only exploration, search, and simple lookups",
+        "steps": 30,
+        "whenToUse": [
+          "Codebase exploration and search",
+          "Simple file reads and listing",
+          "Grep/glob operations",
+          "Quick lookups and research"
+        ]
+      },
+      "medium": {
+        "model": "opencode-go/glm-5.3",
+        "costRatio": 3,
+        "description": "GLM-5.3 for implementation, refactoring, and tests",
+        "steps": 50,
+        "whenToUse": [
+          "Feature implementation",
+          "Refactoring",
+          "Writing tests",
+          "Code review",
+          "Bug fixes"
+        ]
+      },
+      "heavy": {
+        "model": "opencode-go/glm-5.4",
+        "costRatio": 6,
+        "description": "GLM-5.4 for architecture, complex debugging, and security",
+        "steps": 120,
+        "whenToUse": [
+          "Architecture decisions",
+          "Complex debugging (after 2+ failures)",
+          "Security review",
+          "Performance optimization"
+        ]
+      }
+    }
+  }
+}
