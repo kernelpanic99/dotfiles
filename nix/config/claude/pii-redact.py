@@ -4,6 +4,7 @@ Modes:
   pii-redact          filter stdin to stdout
   pii-redact --hook   Claude Code hook: PostToolUse rewrites tool output,
                       PreToolUse keeps failing Bash commands redactable
+  pii-redact --tree   redact a JSON value from stdin, JSON to stdout
 
 Each value becomes <kind:hash>. The hash is an HMAC under a per-machine key,
 so equal values get equal placeholders and records stay correlatable.
@@ -298,7 +299,17 @@ def hook():
     )
 
 
+def tree():
+    """Redact a JSON value of any shape read from stdin; writes JSON to stdout."""
+    json.dump(redact_tree(json.load(sys.stdin)), sys.stdout)
+
+
 def main():
+    if "--tree" in sys.argv[1:]:
+        tree()
+
+        return
+
     if "--hook" in sys.argv[1:]:
         hook()
 

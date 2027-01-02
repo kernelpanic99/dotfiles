@@ -163,6 +163,7 @@
   };
 
   programs = {
+    opencode = import ./config/opencode.nix {inherit pkgs;};
     eilmeldung = import ./config/eilmeldung.nix;
     foot = import ./config/foot.nix;
     noctalia = import ./config/noctalia/noctalia.nix;
