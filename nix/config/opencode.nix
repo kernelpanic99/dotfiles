@@ -14,7 +14,7 @@ in {
 
   settings = {
     # Main config -> ~/.config/opencode/opencode.json ($schema added automatically)
-    model = "opencode-go/glm-5.3";
+    model = "opencode-go/glm-5.3-flash";
 
     # Claude rules, single-sourced from config/claude/rules.
     instructions = [

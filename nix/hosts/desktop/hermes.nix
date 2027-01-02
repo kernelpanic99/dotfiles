@@ -29,7 +29,7 @@
 
         # Matches OLLAMA_CONTEXT_LENGTH in llm.nix so Hermes compacts
         # before the served window fills.
-        context_length = 131072;
+        context_length = 262144;
       };
 
       environment = {

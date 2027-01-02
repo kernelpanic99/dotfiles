@@ -13,10 +13,8 @@ in {
     package = pkgs.ollama-rocm;
 
     environmentVariables = {
-      # 128K serves both pulled models at their max while leaving ~5 GB of
-      # VRAM headroom (qwen3.5 uses ~9.4 GiB at this window). Must match
-      # model.context_length in hermes.nix.
-      OLLAMA_CONTEXT_LENGTH = "131072";
+      # 256K window. Must match model.context_length in hermes.nix.
+      OLLAMA_CONTEXT_LENGTH = "262144";
 
       # Keep the active model resident instead of unloading after 5m idle.
       OLLAMA_KEEP_ALIVE = "24h";
