@@ -1,5 +1,6 @@
 {
   pkgs,
+  osConfig,
   ...
 }: let
   # Same wrapper as config/claude/default.nix builds; both embed the identical
@@ -50,6 +51,42 @@ in {
         options.redactor = "${pii-redact}/bin/pii-redact";
       }
     ];
+
+    agents = {
+      commit-specialist = {
+        description = "Reviews current git changes and commits atomically";
+        mode = "subagent";
+        model =
+          if osConfig.networking.hostName == "desktop"
+          then "ollama/qwen3.5:latest"
+          else "opencode-go/hy4.1-flash";
+        permissions = [
+          {
+            action = "edit";
+            resource = "*";
+            effect = "deny";
+          }
+        ];
+        system = ''
+          - review the current git tree and gather necessary information to understand the change being made
+          - look at previous commits and understand conventions
+          - if AND ONLY IF the convention is '<JIRA-TICKET>: message', look at the current branch it likely includes the ticket number, otherwise ask
+          - commit the changes, breaking them down in atomic commits. Use best effort heuristics to do so, no need to verify that individual commits are fully functional
+        '';
+      };
+    };
+
+    # /commit invokes the commit-specialist directly. `subagent = true` keeps
+    # it in a background child session; the result returns to the parent.
+    commands.commit = {
+      description = "Review git changes and create atomic commits";
+      agent = "commit-specialist";
+      subagent = true;
+      template = ''
+        Review the current git changes and commit them atomically.
+        $ARGUMENTS
+      '';
+    };
   };
 
   cli = {

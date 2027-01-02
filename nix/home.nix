@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  osConfig,
   ...
 }: rec {
   imports = [./config/restic.nix ./config/claude];
@@ -163,7 +164,7 @@
   };
 
   programs = {
-    opencode = import ./config/opencode.nix {inherit pkgs;};
+    opencode = import ./config/opencode.nix {inherit pkgs osConfig;};
     eilmeldung = import ./config/eilmeldung.nix;
     foot = import ./config/foot.nix;
     noctalia = import ./config/noctalia/noctalia.nix;
