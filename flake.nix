@@ -18,6 +18,12 @@
       url = "github:kernelpanic99/tuwiki";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent";
+      # Keep the upstream nixpkgs pin instead of following ours: the
+      # hermes-agent binary cache only hits on byte-identical inputs.
+    };
   };
 
   outputs = inputs @ {

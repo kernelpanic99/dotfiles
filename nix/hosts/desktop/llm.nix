@@ -4,30 +4,26 @@
   pkgs,
   ...
 }: let
-  lmstudioModels = "/home/kp/.lmstudio/models/unsloth";
-  hfCache = "/home/kp/.cache/huggingface";
 in {
   # Local LLM runtime. Imported only by hosts that should run models locally.
   # Expand this module as the local-LLM setup grows.
 
-  services.llama-cpp = {
+  services.ollama = {
     enable = true;
-    package = pkgs.llama-cpp-vulkan;
-    settings.models-dir = lmstudioModels;
-  };
+    package = pkgs.ollama-rocm;
 
-  # LM Studio model entries are symlinks into the Hugging Face cache, so both
-  # paths are bound read-only into the sandbox at their original locations.
-  systemd.services.llama-cpp.serviceConfig = {
-    ProtectHome = lib.mkForce "tmpfs";
-    BindReadOnlyPaths = [
-      lmstudioModels
-      hfCache
-    ];
+    environmentVariables = {
+      # 128K serves both pulled models at their max while leaving ~5 GB of
+      # VRAM headroom (qwen3.5 uses ~9.4 GiB at this window). Must match
+      # model.context_length in hermes.nix.
+      OLLAMA_CONTEXT_LENGTH = "131072";
+
+      # Keep the active model resident instead of unloading after 5m idle.
+      OLLAMA_KEEP_ALIVE = "24h";
+    };
   };
 
   environment.systemPackages = with pkgs; [
-    config.services.llama-cpp.package
-    lmstudio
+    oterm
   ];
 }

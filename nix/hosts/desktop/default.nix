@@ -2,6 +2,7 @@
   imports = [
     ./disko.nix
     ./llm.nix
+    ./hermes.nix
     ./backup-schedule.nix
   ];
 
